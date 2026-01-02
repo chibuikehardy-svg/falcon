@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamSamikoko Global Academy</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0000FF',  /* Matched the vibrant blue from the logo */
+                            dark: '#0f2b5c',
+                            light: '#eef2ff', 
+                            accent: '#ef4444', 
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* --- BACKGROUND IMAGE SETUP --- */
+        /* 
+           INSTRUCTIONS: 
+           1. Save your logo image as "background.png" 
+           2. Place it in the same folder as this HTML file.
+        */
+        .custom-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Puts it behind all content */
+            
+            /* Background Image Settings */
+            background-image: url('background.png'); 
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: contain; /* Keeps the logo fully visible */
+            background-attachment: fixed;
+            
+            /* Watermark Effect */
+            opacity: 0.08; /* Low opacity to keep text readable */
+            pointer-events: none;
+            filter: grayscale(0%); /* Change to 100% for black & white watermark */
+        }
+
+        /* Glass Navigation */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-gray-50/90 antialiased selection:bg-brand-blue selection:text-white relative">
+
+    <!-- 🖼️ Background Watermark Layer -->
+    <div class="custom-bg"></div>
+
+    <!-- 🔝 Header / Navigation -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95 shadow-sm backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <!-- Using the image as a small icon in the header as well -->
+                    <img src="images/background image.png" alt="TSGA Logo" class="w-12 h-12 object-contain">
+                    <div class="flex flex-col">
+                        <span class="text-lg md:text-xl font-bold text-brand-blue tracking-tight leading-none">TEAMSAMIKOKO</span>
+                        <span class="text-xs font-semibold text-gray-500 tracking-widest">GLOBAL ACADEMY</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium">
+                    <a href="#home" class="hover:text-brand-blue transition">Home</a>
+                    <a href="#about" class="hover:text-brand-blue transition">About Us</a>
+                    <a href="#programs" class="hover:text-brand-blue transition">Programs</a>
+                    <a href="#gallery" class="hover:text-brand-blue transition">Gallery</a>
+                    <a href="#contact" class="hover:text-brand-blue transition">Contact</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="enroll.html" class="hidden md:inline-block bg-brand-blue text-white px-6 py-2.5 rounded-full font-semibold shadow-lg shadow-blue-900/20 hover:bg-blue-800 hover:shadow-xl transition transform hover:-translate-y-0.5">
+                        Enroll Now
+                    </a>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-2xl text-brand-blue focus:outline-none">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-6 shadow-lg absolute w-full">
+            <div class="flex flex-col space-y-4 font-medium text-center">
+                <a href="#home" class="mobile-link hover:text-brand-blue">Home</a>
+                <a href="#about" class="mobile-link hover:text-brand-blue">About Us</a>
+                <a href="#programs" class="mobile-link hover:text-brand-blue">Programs</a>
+                <a href="#gallery" class="mobile-link hover:text-brand-blue">Gallery</a>
+                <a href="#contact" class="mobile-link hover:text-brand-blue">Contact</a>
+                <a href="#admissions" class="text-brand-blue font-bold">Enroll Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🌟 Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
+        <!-- Overlay for better text readability over the watermark -->
+        <div class="absolute inset-0 bg-gradient-to-br from-white via-white/80 to-blue-50/50 z-0"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Left Content -->
+                <div class="md:w-1/2 text-center md:text-left reveal active">
+                    <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-brand-blue text-sm font-semibold mb-6 border border-blue-200">
+                        ✨ Integrity is Our Identity
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                        Welcome to <span class="text-brand-blue">TeamSamikoko</span> Global Academy
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                        Educational services, consultancy, and general contracts. We are dedicated to excellence in leadership and entrepreneurship education since 2021.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#programs" class="px-8 py-3.5 bg-brand-blue text-white rounded-full font-semibold shadow-lg hover:bg-blue-800 transition text-center">
+                            Explore Programs
+                        </a>
+                        <a href="#contact" class="px-8 py-3.5 bg-white text-brand-blue border border-gray-200 rounded-full font-semibold shadow-sm hover:border-brand-blue hover:bg-blue-50 transition text-center">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content: Collage -->
+                <div class="md:w-1/2 relative reveal">
+                    <div class="relative w-full max-w-lg mx-auto">
+                        <!-- Main large image -->
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                            <img src="images/heromr 2.jpeg" alt="Students collaborating" class="w-full h-auto object-cover transform hover:scale-105 transition duration-700">
+                        </div>
+                        
+                        <!-- Floating secondary image 1 -->
+                        <div class="absolute -bottom-10 -left-6 w-40 h-40 rounded-xl overflow-hidden shadow-xl border-4 border-white hidden md:block animate-float" style="animation-delay: 1s;">
+                            <img src="images/heromr 3.jpeg" alt="Graduation" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Floating secondary image 2 -->
+                        <div class="absolute -top-10 -right-6 w-36 h-36 rounded-xl overflow-hidden shadow-xl border-4 border-white hidden md:block animate-float">
+                            <img src="images/mr 1.jpeg" alt="Meeting" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🏫 About Us -->
+    <section id="about" class="py-20 bg-white/80 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 reveal">
+                    <img src="images/edu 1.jpg" alt="Campus Building" class="rounded-2xl shadow-2xl w-full h-96 object-cover">
+                </div>
+                <div class="md:w-1/2 reveal">
+                    <h4 class="text-brand-blue font-bold uppercase tracking-wider mb-2">About Us</h4>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Integrity is Our Identity</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        TEAMSAMIKOKO GLOBAL ACADEMY (TEGA) is a graduate school
+                        of Leadership, Management, and Entrepreneurship. Duly registered
+                        with the Corporate Affairs Commission (CAC) since 2021 under the
+                        Companies and Allied Matters Act (CAMA) 2020, and licensed by the
+                        Teachers Registration Council of Nigeria (TRCN), TEGA is committed
+                        to fostering academic excellence and promoting business intelligence
+                        through innovative learning, leadership development, and strategic
+                        capacity building
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-50 p-3 rounded-lg text-brand-blue text-xl">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900">Certified</h5>
+                                <p class="text-sm text-gray-500">Reg No: 3508656</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-50 p-3 rounded-lg text-brand-blue text-xl">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900">Excellence</h5>
+                                <p class="text-sm text-gray-500">Global Standard Curriculum</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📚 Programs / Courses -->
+    <section id="programs" class="py-20 bg-gray-50/80">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Our Certifications & Programs</h2>
+                <p class="text-gray-600">Discover specialized training and consultancy services designed for modern success.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 overflow-hidden border border-gray-100 reveal">
+                    <div class="h-48 bg-blue-900 relative">
+                        <img src="images/edu 2.jpg" class="w-full h-full object-cover opacity-80" alt="MBA">
+                        <div class="absolute bottom-4 left-4 bg-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wide text-brand-blue">Education</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Basic Certificate</h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                            Comprehensive support for academic institutions, student placements, and curriculum development.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-blue font-semibold hover:underline">
+                            Learn More <i class="fa-solid fa-chevron-right text-xs ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 overflow-hidden border border-gray-100 reveal">
+                    <div class="h-48 bg-blue-900 relative">
+                        <img src="images/add 1.jpg" class="w-full h-full object-cover opacity-80" alt="Consultancy">
+                        <div class="absolute bottom-4 left-4 bg-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wide text-brand-blue">Advisory</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Professional Certificate</h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                            Expert guidance for business growth, management strategies, and operational efficiency.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-blue font-semibold hover:underline">
+                            Learn More <i class="fa-solid fa-chevron-right text-xs ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 overflow-hidden border border-gray-100 reveal">
+                    <div class="h-48 bg-blue-900 relative">
+                        <img src="images/project.jpg" class="w-full h-full object-cover opacity-80" alt="Contracts">
+                        <div class="absolute bottom-4 left-4 bg-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wide text-brand-blue">Projects</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Executive Certificate</h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                            Reliable execution of general contracts with a focus on quality, timeline, and integrity.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-blue font-semibold hover:underline">
+                            Learn More <i class="fa-solid fa-chevron-right text-xs ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- card 4 -->
+                 <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 overflow-hidden border border-gray-100 reveal">
+                    <div class="h-48 bg-blue-900 relative">
+                        <img src="images/edu 3.jpg" class="w-full h-full object-cover opacity-80" alt="MBA">
+                        <div class="absolute bottom-4 left-4 bg-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wide text-brand-blue">Education</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Advanced Certificate</h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                            Comprehensive support for academic institutions, student placements, and curriculum development.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-blue font-semibold hover:underline">
+                            Learn More <i class="fa-solid fa-chevron-right text-xs ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- card 5 -->
+                 <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 overflow-hidden border border-gray-100 reveal">
+                    <div class="h-48 bg-blue-900 relative">
+                        <img src="images/edu 4.jpg" class="w-full h-full object-cover opacity-80" alt="MBA">
+                        <div class="absolute bottom-4 left-4 bg-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wide text-brand-blue">Education</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Executive Diploma</h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                            Comprehensive support for academic institutions, student placements, and curriculum development.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-blue font-semibold hover:underline">
+                            Learn More <i class="fa-solid fa-chevron-right text-xs ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- card 6 -->
+                 <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 overflow-hidden border border-gray-100 reveal">
+                    <div class="h-48 bg-blue-900 relative">
+                        <img src="images/edu 5.jpg" class="w-full h-full object-cover opacity-80" alt="MBA">
+                        <div class="absolute bottom-4 left-4 bg-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wide text-brand-blue">Education</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Advanced Certificate</h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                            Comprehensive support for academic institutions, student placements, and curriculum development.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-brand-blue font-semibold hover:underline">
+                            Learn More <i class="fa-solid fa-chevron-right text-xs ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎯 Mission & Vision -->
+    <section class="py-20 bg-brand-blue text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full -ml-20 -mb-20"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 reveal">
+                    <div class="inline-block p-3 bg-white rounded-lg text-brand-blue mb-4">
+                        <i class="fa-solid fa-bullseye text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Our Mission</h3>
+                    To educate and equip all enthusiastic entrepreneurs and Leaders,
+                    adopting both in person and online approach, using up to date education or training techniques, doing so at an affordable cost to the
+                    students.
+                </div>
+
+                <div class="bg-transparent p-8 rounded-2xl reveal">
+                    <div class="inline-block p-3 bg-white/20 rounded-lg text-white mb-4">
+                        <i class="fa-solid fa-eye text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Our Vision</h3>
+                    <p class="text-gray-200 leading-relaxed text-lg">
+                        To be among the top Ten most Outstanding institutes and providers of
+                        Leadership, Entrepreneurship and Management education in Africa &
+                        beyond
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🖼️ Gallery / Achievements -->
+    <section id="gallery" class="py-20 bg-white/80 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h4 class="text-brand-blue font-bold uppercase tracking-wider mb-2">Our Community</h4>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Certifications and Moments of Success</h2>
+                </div>
+                <a href="#" class="hidden md:block text-brand-blue font-semibold hover:underline">View Full Gallery</a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                <!-- Item 1 (Large) -->
+                <div class="col-span-2 row-span-2 relative group overflow-hidden rounded-xl reveal">
+                    <img src="images/grad.jpg" alt="Graduation" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">Class of 2023</span>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="col-span-1 row-span-1 relative group overflow-hidden rounded-xl reveal">
+                    <img src="images/cert 2.jpeg" alt="Students" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <!-- Item 3 -->
+                <div class="col-span-1 row-span-1 relative group overflow-hidden rounded-xl reveal">
+                    <img src="images/cert 3.jpeg" alt="Seminar" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <!-- Item 4 -->
+                <div class="col-span-1 row-span-1 relative group overflow-hidden rounded-xl reveal">
+                    <img src="images/cert 1.jpeg" alt="Library" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <!-- Item 5 -->
+                <div class="col-span-1 row-span-1 relative group overflow-hidden rounded-xl reveal">
+                    <img src="images/cert 4.jpeg" alt="Lab" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📍 Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50/80">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row reveal">
+                <!-- Info Left Side -->
+                <div class="md:w-1/2 p-10 md:p-14">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900">Get in Touch</h2>
+                    <p class="text-gray-600 mb-8">Ready to start your journey with TeamSamikoko? Contact our administration office today.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900">Visit Us</h5>
+                                <p class="text-gray-600">TeamSamikoko HQ, Innovation City, Nigeria</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900">Email Us</h5>
+                                <p class="text-gray-600">info@teamsamikoko.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900">Call Us</h5>
+                                <p class="text-gray-600">+234 (0) 800 123 4567</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <button class="w-full sm:w-auto px-8 py-3 bg-brand-blue text-white rounded-lg font-semibold shadow hover:bg-blue-800 transition">
+                            Request Information
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- New Drop an Enquiry Form (Right Side) -->
+                <div class="md:w-1/2 p-10 md:p-14 bg-[#f8fafc] border-l border-gray-100">
+                    <form class="space-y-5">
+                        <div class="text-center mb-12">
+                         <h2 class="text-3xl md:text-3xl font-bold text-gray-900 mb-4">
+                          Drop an Enquiry
+                         </h2>
+                         <p class=" text-gray-600 max-w-3xl mx-auto">
+                           Have questions about our services? Want to partner with us? We'd
+                           love to hear from you. Send us a message and we'll get back to you
+                           shortly.
+                         </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- Name -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1.5">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" placeholder="Enter your full name" class="w-full px-4 py-3 rounded border border-gray-300 focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition text-sm text-gray-700 placeholder-gray-400">
+                            </div>
+                            <!-- Email -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1.5">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" placeholder="your.email@example.com" class="w-full px-4 py-3 rounded border border-gray-300 focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition text-sm text-gray-700 placeholder-gray-400">
+                            </div>
+                        </div>
+            
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- Phone -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1.5">Phone Number <span class="text-red-500">*</span></label>
+                                <input type="tel" placeholder="+234 XXX XXX XXXX" class="w-full px-4 py-3 rounded border border-gray-300 focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition text-sm text-gray-700 placeholder-gray-400">
+                            </div>
+                            <!-- Subject -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1.5">Subject <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select class="w-full px-4 py-3 rounded border border-gray-300 focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition text-sm text-gray-700 appearance-none bg-white">
+                                        <option>Select a subject</option>
+                                        <option>Admission</option>
+                                        <option>Consultancy</option>
+                                        <option>General Inquiry</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none">
+                                        <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            
+                        <!-- Message -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">Your Message <span class="text-red-500">*</span></label>
+                            <textarea rows="4" placeholder="Tell us more about your inquiry..." class="w-full px-4 py-3 rounded border border-gray-300 focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition text-sm text-gray-700 placeholder-gray-400 resize-none"></textarea>
+                        </div>
+            
+                        <!-- Button (Green as per image sample) -->
+                        <div class="text-center pt-2">
+                            <button type="submit" class="inline-flex items-center justify-center px-10 py-3 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold rounded-full shadow-lg transition transform hover:-translate-y-1 text-sm">
+                                Send Message <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎨 Footer -->
+    <footer class="bg-brand-blue text-white pt-16 pb-8 border-t-4 border-brand-accent relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 bg-white rounded flex items-center justify-center overflow-hidden">
+                             <!-- Small logo in footer -->
+                             <img src="images/background image.png" alt="Logo" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <span class="text-xl font-bold">TSGA.</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        Integrity is our identity. Building a better future through education and consultancy.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-brand-blue transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-brand-blue transition"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-brand-blue transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Admissions</a></li>
+                        <li><a href="#" class="hover:text-white transition">News & Events</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Educational Services</a></li>
+                        <li><a href="#" class="hover:text-white transition">Consultancy</a></li>
+                        <li><a href="#" class="hover:text-white transition">General Contracts</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Stay Updated</h4>
+                    <p class="text-gray-300 text-sm mb-4">Subscribe for the latest news.</p>
+                    <form class="flex flex-col gap-2">
+                        <input type="email" placeholder="Your email address" class="px-4 py-2 rounded bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-white">
+                        <button class="bg-brand-accent text-white px-4 py-2 rounded font-semibold hover:bg-red-600 transition">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm">©️ 2023 TeamSamikoko Global Academy. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ✨ JavaScript Functionality -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Sticky Header Styling on Scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.classList.add('py-2');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('py-4');
+                header.classList.remove('py-2');
+            }
+        });
+
+        // 3. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
+</body>
+</html>
